@@ -35,10 +35,38 @@ Both are built by GitHub Pages; a local preview needs Jekyll installed once.
 |---|---|
 | `_posts/{blog,gapreport,mining,primegaplist,projectdocs}/` | articles, by category folder |
 | `_gapgraphs/`, `_diffgraphs/`, `_hashgraphs/`, `_orderbook/`, `_paramtests/`, `_primegaplist/`, `_mining/` | Jekyll collections, `output: true` |
+| `_diffgraphs/`, `_hashgraphs/` | one item per year, an inline `csvdata:` of `date,value`. 2014-2021 are upstream, scraped from a node at midnight; 2021 (full year) and 2022-2026 are rebuilt from the chain table — see **Charts** below |
 | `_layouts/`, `_includes/` | Semantic UI based theme |
 | `css/`, `script/`, `img/`, `_images/` | assets (Semantic UI itself comes from a CDN) |
 | `static-data/` | 92 MB of data exports, including a 90 MB gaps CSV zip |
 | `_data/embeds.yml` | embed catalogue used by the theme |
+
+## Charts
+
+`_diffgraphs/gapcoinYYYY.md` (difficulty) and `_hashgraphs/gapcoinYYYY.md`
+(network speed in primes per second) are generated, not hand-written. They come
+from [Gap_miner_v2](https://github.com/benxy031/Gap_miner_v2):
+
+```sh
+python3 scripts/chain_daily_series.py --from-year 2022 --to-year 2026 \
+        --upto 2026-12-06 --out ~/Git/benxy031.github.io
+python3 scripts/chain_daily_series.py --year 2021 --out ~/Git/benxy031.github.io \
+        --filename-suffix=-full --title-suffix=" (full year, from the chain table)"
+```
+
+Conventions, so the new items stay comparable with the upstream ones:
+
+* difficulty is the **first block at or after 00:00 UTC** of the day, which is
+  the difficulty in force at midnight (matches upstream to 0.011 merit over the
+  74 days it can be checked against);
+* speed is the **median over the day's blocks**, drawn on a **log** axis because
+  it spans four decades;
+* a day with no block has no sample, so the chain's real stops stay visible as
+  holes rather than being smoothed away.
+
+`_layouts/hashgraph.html` uses `[min, max]` rather than `[1, max]` for the log
+axis; the upstream `[1, max]` would spend most of the axis on values the data
+does not contain.
 
 ## Add an article
 
