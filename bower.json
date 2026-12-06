@@ -1,0 +1,9 @@
+{
+  "name": "gapcoin-project",
+  "description": "Community-led resources for Gapcoin",
+  "version": "0.0.0",
+  "homepage": "https://github.com/gapcoin-project/gapcoin-project.github.io",
+  "license": "MIT",
+  "private": true,
+  "dependencies": {}
+}

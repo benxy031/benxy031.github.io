@@ -1,0 +1,37 @@
+  # Official name of embed
+- name: Embedded Tweets
+  # Description of embed
+  about: An Embedded Tweet brings brings the best content created on Twitter into your article or website.
+  # Social, News, Doc, RSS, Video, Photo, Graphic, Map
+  group: Social    
+  # Image used in card view
+  image: /img/embed/twitter-bird.jpg
+  # Icon used in table view. Refer http://semantic-ui.com/elements/icon.html
+  icon: twitter            
+  # Site, Layout, Post configurable. None, if per use case.
+  scope: None     
+  # true/false = Is the embed UI responsive
+  responsive: true
+  # Does the embed work well on Jekyll and Github Pages
+  jekyll_friendly: true
+  # Rating based on popularity, features
+  rating: 5                 
+  # Link to to create embed
+  create: https://publish.twitter.com/              
+  # Link to embed docs
+  docs: https://dev.twitter.com/web/embedded-tweets               
+  # URL to usecase
+  usecase: /opentheme/2014/11/29/starter-post-twitter-embed/
+
+- name: YouTube Video
+  about: Embed YouTube video player using custom OpenTheme embed tag. Player features are site configurable. 
+  group: Video
+  image: /img/embed/youtube-splash.png
+  icon: film
+  scope: Post
+  responsive: false
+  jekyll_friendly: true
+  rating: 5
+  create: https://www.youtube.com/              
+  docs: https://support.google.com/youtube/answer/171780?hl=en               
+  usecase: /opentheme/2014/11/24/starter-post-media-embed/

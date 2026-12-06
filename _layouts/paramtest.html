@@ -1,0 +1,386 @@
+  {% include head.html %}
+  <meta name="csvdata" content="{{page.csvdata}}"/>
+  <script src="https://d3js.org/d3.v5.js"></script>
+  <script src="https://d3js.org/d3-color.v1.js"></script>
+  <script src="https://d3js.org/d3-interpolate.v1.js"></script>
+  <script src="https://d3js.org/d3-scale-chromatic.v1.js"></script>
+<style>
+
+
+.loading {font-family: sans-serif; font-size: 15px;}
+.invisible {display: none;}
+
+/* LINE CHART */
+.axis path, .axis line { fill: none; stroke: #888; shape-rendering: crispEdges; }
+path.line-0 { fill: none; stroke: #2E54DE; }
+path.line-1 { fill: none; stroke: #3CF671; stroke-dasharray: 2; }
+path.line-2 { fill: none; stroke: #ed3700; stroke-dasharray: 4; }
+path.line-3 { fill: none; stroke: #818181; stroke-dasharray: 6; }
+path.line-4 { fill: none; stroke: #7C36BA; stroke-dasharray: 8; }
+.serie_label { fill: #888888; /* font-family: Georgia; */ font-size: 80%; }
+.axis text { font-family: sans-serif; font-size: 6px; color: #888; }
+span.val {color: red}
+
+</style>
+</head>
+  <body class="global landing">
+    <!--[if lt IE 7]>
+        <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+    <![endif]-->
+    <div id="tests" class="invisible" data-content="{{page.tests}}"></div>
+
+    {% if site.pagebar %}
+    {% include page-bar.html %}
+    <div class="pusher">
+    {% endif %}
+      {% include landing-header.html %}
+      {{ content }}
+      {% include footer.html %}
+    {% if site.pagebar %}
+    </div>
+    {% endif %}
+
+    {% include js.html %}
+    <script>
+
+    const padding = 10;
+
+    var margin = {top: 30, right: 45, bottom: 60, left: 80},
+        width = 960 - margin.left - margin.right,
+        height = 300 - margin.top - margin.bottom;
+
+    const adj = 30;
+    const debug = false;
+
+    var glstmax = 0;
+    var glstmin = 0;
+
+    var testdir = "{{ page.testdir}}";
+    var blockpercentmax = 20;
+
+    function isFloat(number) {
+        if(!/^["|']{0,1}[-]{0,1}\d{0,}(\.{0,1}\d+)["|']{0,1}$/.test(number)) return false;
+        return number - parseInt(number) ? true : false;
+    }
+
+    function chartify(test) {
+
+
+      //------------------------1. PREPARATION-------------------------//
+      //-----------------------------SVG-------------------------------//
+
+      // we are appending SVG first
+      const svg = d3.select("div#"+test).append("svg")
+          .attr("preserveAspectRatio", "xMinYMin meet")
+          .attr("viewBox", "-"
+                + (adj + 25) + " -"
+                + adj + " "
+                + (width + adj *3) + " "
+                + (height + adj*3))
+          .style("padding", padding)
+          .style("margin", margin)
+          .classed("svg-content", true);
+
+      var g = svg.append('g').attr('transform', 'translate(' + margin.left + ',' + margin.top + ')');
+
+      var fillcolours = {'pps': '#2E54DE', 'tps': '#3CF671', 'gps': '#ed3700', 'glst': '#818181', 'bpc': '#7C36BA'};
+
+      //-----------------------------DATA------------------------------//
+
+      var means = test + "\n";
+
+      var source = "/static-data/paramtests/" + testdir + "/" + test+".csv";
+      const dataset = d3.csv(source);
+
+
+      dataset.then(function(data) {
+
+        var iscrt = false;
+        var isgpu = false;
+        var slicepoint = 1;
+        if (data.columns.length > 4) {
+          iscrt = true;
+          slicepoint = 3;
+        }
+        else if (data.columns.length < 4) {
+          isgpu = true;
+        }
+        const slices = data.columns.slice(slicepoint).map(function(id) {
+          return {
+            id: id,
+            values: data.map(function(d) {
+              if (debug) {
+                console.log("d:", d, " id:", id, " d[0]:", d[0], " d.secs:", d.secs);
+              }
+              return { 
+                tval: +d.secs,
+                dval: +d[id] };
+            })
+          };
+        });
+
+
+        if (debug) {
+          console.log("Column headers", data.columns);
+          console.log("Column headers without date", data.columns.slice(1));
+          // returns the sliced dataset
+          console.log("Slices",slices);
+          // returns the first slice
+          console.log("First slice",slices[0]);
+          // returns the array in the first slice
+          console.log("A array",slices[0].values);
+          // returns the date of the first row in the first slice
+          console.log("Date element",slices[0].values[0].tval);
+          // returns the array's length
+          console.log("Array length",(slices[0].values).length);
+        } 
+
+        //----------------------------SCALES-----------------------------//
+
+        const xScale = d3.scaleLinear()
+          .range([0,width]);
+
+        var yScale;
+
+        if (isgpu)
+          yScale = d3.scaleLinear()
+              .rangeRound([height, 0]);
+        else
+          yScale = d3.scalePow()
+              .exponent(0.3)
+              .rangeRound([height, 0]);
+
+        var zScale, zaxis;
+
+        xScale.domain([(0), d3.max(slices, function(c) {
+          return d3.max(c.values, function(d) {
+            return d.tval + 0.5; })
+          ;})
+        ]);
+
+        if (isgpu)
+          yScale.domain([(1750000), d3.max(slices, function(c) {
+              return d3.max(c.values, function(d) {
+                return d.dval; })
+              ;})
+            ]);
+        else
+          yScale.domain([(1), d3.max(slices, function(c) {
+            return d3.max(c.values, function(d) {
+              return d.dval; })
+            ;})
+          ]);
+
+        //-----------------------------AXES------------------------------//
+        const yaxis = d3.axisLeft()
+            .scale(yScale);
+
+        const xaxis = d3.axisBottom()
+            .ticks(50)
+            .scale(xScale);
+
+        //-----------------------------Z AXIS------------------------------//
+
+        if (iscrt) {
+          zScale = d3.scaleLinear().range([height, 0]);
+
+          zScale.domain([(0), (blockpercentmax)]);
+
+          zaxis = d3.axisRight()
+              .ticks(5)
+              .scale(zScale);
+        }
+
+        //----------------------------LINES------------------------------//
+
+        const line = d3.line()
+          .x(function(d) { return xScale(d.tval); })
+          .y(function(d) {
+             if (isFloat(d.dval)) {return zScale(d.dval)} else {return yScale(d.dval)}
+           });
+
+        let id = slicepoint - 1;
+        const ids = function () {
+            return "line-"+id++;
+        }
+
+        //-------------------------2. DRAWING----------------------------//
+
+        var results = "";
+        var mean;
+        for (i in slices) {
+          var arr = slices[i];
+          if (debug) {
+            console.log("calculating mean for ", arr.id, " values: ", arr.values);
+          }
+          results += "    " + arr.id;
+          var fillcolour = fillcolours[arr.id];
+
+          if (debug) {
+            console.log("arr.id: ", arr.id, " colour", fillcolour);
+          }
+
+          narr = new Array;
+          warr = arr.values.slice(Math.round(arr.values.length / 5));
+          for (j in warr) {
+            narr.push(warr[j].dval);
+          }
+          if (arr.id == 'bpc') {
+            mean = Math.round((d3.mean(narr) + Number.EPSILON) * 100) / 100;
+          }
+          else {
+            mean = Math.round(d3.mean(narr));
+          }
+          if (debug) {
+            console.log("mean: ", mean);
+          }
+
+          if (arr.id == 'glst') {
+            glstmax = d3.max(narr);
+            glstmin = d3.min(narr);
+            if (debug) {
+              console.log("glstmax:" , glstmax, " glstmin: ", glstmin);
+            }
+          }
+
+          means += arr.id + " mean: " + mean + "\n";
+
+
+          results += mean + ",   ";
+
+
+          if (arr.id != 'glst' && arr.id != 'bpc') {
+            g.append('text')
+              .attr('x', 350 + (105 * i+1))
+              .attr('y', 0 - (margin.top + 10))
+              .attr('text-anchor', 'start')
+              .style('font-size', '12pt') 
+              .style('font-style', 'italic')
+              .style('fill', '#888')
+              .text(arr.id + ":  ");
+
+            g.append('text')
+              .attr('x', 385 + (108 * i+1))
+              .attr('y', 0 - (margin.top + 10))
+              .attr('text-anchor', 'start')  
+              .style('font-size', '12pt') 
+              .style('font-weight', 'bold')
+              .style('fill', fillcolour)
+              .text(mean + "  ");
+          }
+        }
+
+        g.append('text')
+          .attr('x', -90)             
+          .attr('y', 0 - (margin.top + 10))
+          .attr('text-anchor', 'start')  
+          .style('font-size', '13pt') 
+          .style('font-weight', 'bold')
+          .style('fill', '#888')
+          .text(test);
+
+        if (iscrt) {
+          g.append('text')
+            .attr('x', width - 200)
+            .attr('y', 0 - (margin.top + 10))
+            .attr('text-anchor', 'start')  
+            .style('font-size', '9pt') 
+            .style('font-weight', 'bold')
+            .style('fill', '#888')
+            .text("glstmax: " + glstmax.toString());
+
+          g.append('text')
+            .attr('x', width - 300)
+            .attr('y', 0 - (margin.top + 10))
+            .attr('text-anchor', 'start')  
+            .style('font-size', '9pt') 
+            .style('font-weight', 'bold')
+            .style('fill', '#888')
+            .text("glstmin: " + glstmin.toString());
+        }
+
+        if (debug) {
+          console.log("slices: ", slices);
+        }
+        //-----------------------------AXES------------------------------//
+        if (debug) {
+          console.log("appending xaxis to g");
+        }
+        svg.append("g")
+            .attr("class", "axis")
+            .attr("transform", "translate(0," + height + ")")
+            .call(xaxis)
+            .append("text")
+            .attr("transform", "rotate(-90)")
+            .attr("dy", ".75em")
+            .attr("y", 6)
+            .style("text-anchor", "start")
+            .text("2-second intervals");
+
+        if (debug) {
+          console.log("appending yaxis to g");
+        }
+
+        svg.append("g")
+            .attr("class", "axis")
+            .call(yaxis);
+
+        if (debug) {
+          console.log("appending zaxis to g");
+        }
+
+        if (iscrt) {
+          svg.append("g")
+              .attr("class", "y axis")
+              .attr("transform", "translate(" + width + " ,0)")   
+              // .style("fill", "red")
+              .call(zaxis);
+        }
+
+        //----------------------------LINES------------------------------//
+
+        if (debug) {
+          console.log("appending g to lines");
+        }
+        const lines = svg.selectAll("lines")
+          .data(slices)
+          .enter()
+          .append("g");
+
+        if (debug) {
+          console.log("appending path to lines");
+        }
+        lines.append("path")
+          .attr("class", ids)
+          .attr("d", function(d) { return line(d.values); });
+
+        if (debug) {
+          console.log("appending text to g");
+        }
+
+      if (debug) {
+        console.log(means);
+      }
+      });
+
+    };
+
+    $('.page.dimmer:first')
+      .dimmer('toggle');
+
+    $(document).ready(function() {
+
+      $('.ui.dimmer').dimmer('show');
+
+      var testdiv = document.getElementById('tests');
+      var tests = testdiv.getAttribute('data-content').split(' ');
+      for (i in tests) {
+        chartify(tests[i]);
+      }
+
+      $('.ui.dimmer').dimmer('hide');
+      });
+
+    </script>
+  </body>
+</html>
