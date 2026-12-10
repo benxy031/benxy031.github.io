@@ -13,10 +13,9 @@ A Jekyll site in two parts:
    | `2026-12-06-2026-chain-review.md` | 2026 on the chain: shifts, miners, records |
    | `2026-12-06-fleet-best-run.md` | our best miner run, and the HL 4-parameter comparison |
 
-   Two pages beyond the mirror carry site-wide resources: `downloads.md`
-   (wallets incl. Core 2606, miners incl. `gapminer_v2`, CRF files, gap data)
-   and `links.md` (Gapcoin sites, prime-gap data, neighbouring coins). Both are
-   linked from the top menu and the footer.
+   The site also carries `downloads.md` and `links.md`, plus the Gapcoin
+   project map (`project.md`) and proof-of-work guide (`pow.md`). The latter
+   two cover source lineage, consensus, independent validation and mining.
 
 Both are built by GitHub Pages; a local preview needs Jekyll installed once.
 
@@ -28,6 +27,9 @@ Both are built by GitHub Pages; a local preview needs Jekyll installed once.
   them is claimed as our work; the mirror exists so that the historical
   material and data stay available alongside the new notes.
 * `_config.yml` records the provenance in `mirror_of:` and `upstream_repo:`.
+* `tools/` contains the MIT-licensed independent proof-of-work checker, its
+  published test vectors and a retarget simulation; the checker files carry
+  SPDX licence headers (MIT, © 2026 benxy031).
 
 ## Layout of the upstream theme
 
@@ -117,7 +119,7 @@ bundle exec jekyll build                  # one-shot, output in _site/
 bundler targets a system path and every gem fails with a misleading message
 about whichever gem happened to be last in the queue.
 
-Verified: `jekyll build` produces 492 files / 151 pages in under a second, and
+Verified: `jekyll build` produces 517 files / 172 pages in under two seconds, and
 `jekyll serve` answered 200 for `/`, `/mining/`, `/posts/`, `/gapgraphs/`,
 `/chain/`, `/primegaplist/`, `/about/`, an upstream post
 (`/gapcoin/2021/03/08/building-bitcoin-on-windows/`), an upstream mining post

@@ -29,6 +29,8 @@ tags: feature downloads
   bitmap sieve, fused CUDA pipeline, `gap_hunt` record-hunting mode, and an
   independent phase-0 census scanner). Source, build instructions and the full
   CLI reference: [benxy031/Gap_miner_v2](https://github.com/benxy031/Gap_miner_v2).
+  It mines against Gapcoin Core 2606 in solo mode with `--enable-submission`
+  (the node is the one with the `~/.gapcoin2606` data directory).
 - [rev5 CPU/CRT binaries](https://github.com/gapcoin-project/GapMiner/releases/tag/crt-rev5.1) (Windows and Linux)
 - [rev4 GPU binaries](https://github.com/gapcoin-project/GapMiner/releases/tag/gapminer-rev4) (Windows and Linux)
 

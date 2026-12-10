@@ -44,3 +44,6 @@ body.post .ui.page.grid table tbody tr:nth-child(even) {
 body.post .ui.page.grid table tbody td {
   font-variant-numeric: tabular-nums;
 }
+body.landing .ui.page.grid pre {overflow-x:auto; tab-size:4}
+body.landing .ui.page.grid table.ui.celled.compact.table {display:block; width:max-content; max-width:100%; overflow-x:auto}
+body.landing .ui.page.grid table.ui.table code {overflow-wrap:anywhere}
