@@ -24,6 +24,11 @@ github_username:  benxy031
 discord_invite: guwJnCEMxq
 bitcointalk_topic: 822498
 
+# Our own live Gapcoin block explorer (the chainz-style web explorer on the
+# public gapvps node, see gapminer_v2/explorer/). Linked from the home page
+# call-out, the menu, the footer, /chain/ and /links/.
+explorer_url: "https://148.113.45.191.sslip.io/"
+
 default_image: /img/gapcoin-logo.png
 
 collections:

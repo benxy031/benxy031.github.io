@@ -47,3 +47,36 @@ body.post .ui.page.grid table tbody td {
 body.landing .ui.page.grid pre {overflow-x:auto; tab-size:4}
 body.landing .ui.page.grid table.ui.celled.compact.table {display:block; width:max-content; max-width:100%; overflow-x:auto}
 body.landing .ui.page.grid table.ui.table code {overflow-wrap:anywhere}
+
+/* Gapcoin Explorer call-out: a separate band on the home page, in the
+   explorer's own dark/gold colours so it reads as the live service rather
+   than as one of the mirrored pages. */
+body.landing .ui.vertical.segment.explorer-band {
+  background: #10151d;
+  border-top: 3px solid #f0b90b;
+  border-bottom: 3px solid #f0b90b;
+  padding: 1.6rem 0;
+}
+body.landing .explorer-band .ui.header {
+  color: #f0b90b;
+  margin: 0;
+}
+body.landing .explorer-band .ui.header .sub.header {
+  color: #d8dee9;
+  font-weight: 400;
+  margin-top: 0.35em;
+}
+body.landing .explorer-band .ui.yellow.button {
+  background-color: #f0b90b;
+  color: #10151d;
+  font-weight: 600;
+  white-space: nowrap;
+  margin-bottom: 0.5em;
+}
+body.landing .explorer-band .ui.yellow.button:hover {
+  background-color: #ffd24a;
+}
+body.landing .explorer-band .explorer-url a {
+  color: #8b949e;
+  font-size: 0.78rem;
+}

@@ -19,6 +19,13 @@ A Jekyll site in two parts:
 
 Both are built by GitHub Pages; a local preview needs Jekyll installed once.
 
+The site also links to our own live Gapcoin block explorer (the chainz-style
+web explorer on the public `gapvps` node, `gapminer_v2/explorer/`): a
+highlighted band on the home page, a globe item in the top menu/mobile
+sidebar, the footer, a message on `/links/` and a note on `/chain/`. The URL
+lives in one place — `explorer_url` in `_config.yml` — and every link uses it;
+change it there to move the explorer.
+
 ## Licence and attribution
 
 * The theme and the site scaffolding are MIT, © 2014 OpenStart.co - see

@@ -8,6 +8,17 @@ tags: feature links
 
 <h3 class="ui teal header">Gapcoin</h3>
 
+<div class="ui icon yellow message">
+  <i class="globe icon"></i>
+  <div class="content">
+    <div class="header">Gapcoin Explorer — our own live block explorer</div>
+    <p><a href="{{ site.explorer_url }}">{{ site.explorer_url | replace: "https://", "" }}</a> — a chainz-style explorer for the Gapcoin chain, run by this site directly on our Gapcoin Core 2606 node: blocks with shift, merit, gap size and the world-record indicator, transactions, addresses, rich list, records, extraction, network and charts, with an open JSON API. HTTPS only, updated live as new blocks arrive.</p>
+  </div>
+</div>
+
+- **Gapcoin Explorer** — [{{ site.explorer_url | replace: "https://", "" }}]({{ site.explorer_url }}):
+  the live block explorer (blocks, transactions, addresses, rich list, records,
+  charts, `api/v1` JSON API). This is our own service, not a mirror.
 - [gapcoin.club](https://gapcoin.club/) — **Gapcoin Club**, the current home of the
   project: development news, the Gapcoin Core 2606 wallet ([binaries and upgrade
   notes](/downloads/)), and the place to check when something on the network

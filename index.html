@@ -39,6 +39,30 @@ title: Home
   </div>
 </div>
 
+<div class="ui vertical segment explorer-band">
+  <div class="ui centered page grid">
+    <div class="fourteen wide column">
+      <div class="ui stackable middle aligned grid">
+        <div class="ten wide column">
+          <h2 class="ui header">
+            <i class="yellow globe icon"></i>
+            <div class="content">
+              Gapcoin Explorer <span class="ui tiny yellow label">our own</span>
+              <div class="sub header">The live block explorer we run: every block with its shift, merit, gap size and world-record mark, plus transactions, addresses, the rich list, records, charts and an open JSON API.</div>
+            </div>
+          </h2>
+        </div>
+        <div class="six wide column center aligned">
+          <a class="ui yellow large button" href="{{ site.explorer_url }}" target="_blank" rel="noopener">
+            Open the explorer <i class="right arrow icon"></i>
+          </a>
+          <div class="explorer-url"><a href="{{ site.explorer_url }}" target="_blank" rel="noopener">{{ site.explorer_url | replace: "https://", "" }}</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="ui vertical segment black-shine-gradient">
   <div class="ui stackable page grid">
 
@@ -91,6 +115,9 @@ title: Home
         </h4>
         <h4 class="slim-header-light spaced">
           <a href="/pow/"><i class="blue cogs icon"></i> Gapcoin proof of work</a>
+        </h4>
+        <h4 class="slim-header-light spaced">
+          <a href="{{ site.explorer_url }}" target="_blank" rel="noopener"><i class="yellow globe icon"></i> Gapcoin Explorer — live block explorer</a>
         </h4>
 
         <blockquote>
